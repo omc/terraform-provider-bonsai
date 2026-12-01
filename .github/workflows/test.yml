@@ -138,7 +138,7 @@ jobs:
           version: "3.x"
       # tfplugindocs uses a Terraform CLI from PATH. RunsOn's image has none, and
       # tfplugindocs v0.16.0 cannot verify the one it downloads (expired PGP key).
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.9.*
           terraform_wrapper: false
@@ -201,7 +201,7 @@ jobs:
           go-version-file: 'go.mod'
           cache: true
       - if: matrix.tool == 'terraform'
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ matrix.version }}
           terraform_wrapper: false
