@@ -61,6 +61,14 @@ jobs:
       - run: go mod download
       - name: Build
         run: task build
+      # Unit tests run the provider against a fake Bonsai API through a real
+      # Terraform CLI; acceptance tests skip themselves without TF_ACC.
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.9.*
+          terraform_wrapper: false
+      - name: Run unit tests
+        run: go test -count=1 ./...
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
