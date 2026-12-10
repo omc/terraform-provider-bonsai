@@ -1,6 +1,6 @@
 module github.com/omc/terraform-provider-bonsai
 
-go 1.25.8
+go 1.26.0
 
 require (
 	github.com/go-chi/chi/v5 v5.0.12
@@ -11,7 +11,7 @@ require (
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
 	github.com/omc/bonsai-api-go/v2 v2.4.0
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/time v0.5.0
+	golang.org/x/time v0.16.0
 )
 
 require (
